@@ -4,6 +4,7 @@ import axios from 'axios';
 import { MapPin, Calendar, Tag, User, Phone, Mail, ArrowLeft, ShieldCheck, MessageSquare } from 'lucide-react';
 
 import watchImg from '../assets/watch.png'; // Fallback
+import { API_URL } from '../config';
 
 const ItemDetail = () => {
   const { id } = useParams();
@@ -16,7 +17,6 @@ const ItemDetail = () => {
     let isMounted = true;
     const fetchItem = async () => {
       try {
-        const API_URL = import.meta.env.VITE_API_URL;
         const res = await axios.get(`${API_URL}/api/items/${id}`);
         if (isMounted) setItem(res.data);
       } catch (err) {

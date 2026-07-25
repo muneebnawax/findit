@@ -9,6 +9,7 @@ import PhotoUploadCard from '../components/dashboard/report/PhotoUploadCard';
 import ReportingRulesCard from '../components/dashboard/report/ReportingRulesCard';
 import SubmitSection from '../components/dashboard/report/SubmitSection';
 import RecentRecoveriesCard from '../components/dashboard/report/RecentRecoveriesCard';
+import { API_URL } from '../config';
 
 const ReportLost = () => {
   const methods = useForm({
@@ -31,7 +32,6 @@ const ReportLost = () => {
       setIsSubmitting(true);
       setErrorMsg('');
       const token = localStorage.getItem('token');
-      const API_URL = import.meta.env.VITE_API_URL;
       
       await axios.post(`${API_URL}/api/items`, data, {
         headers: {

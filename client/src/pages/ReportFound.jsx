@@ -6,6 +6,7 @@ import FoundItemFormCard from '../components/dashboard/report-found/FoundItemFor
 import NextStepsCard from '../components/dashboard/report-found/NextStepsCard';
 import PrivacyGuaranteedCard from '../components/dashboard/report-found/PrivacyGuaranteedCard';
 import NearbyMapWidget from '../components/dashboard/report-found/NearbyMapWidget';
+import { API_URL } from '../config';
 
 const ReportFound = () => {
   const methods = useForm({
@@ -28,7 +29,6 @@ const ReportFound = () => {
       setIsSubmitting(true);
       setErrorMsg('');
       const token = localStorage.getItem('token');
-      const API_URL = import.meta.env.VITE_API_URL;
       
       await axios.post(`${API_URL}/api/items`, data, {
         headers: {

@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
 import watchImg from '../../assets/watch.png'; // Fallback image
+import { API_URL } from '../../config';
 
 const RecentlyFoundSection = () => {
   const [items, setItems] = useState([]);
@@ -14,7 +15,6 @@ const RecentlyFoundSection = () => {
     let isMounted = true;
     const fetchItems = async () => {
       try {
-        const API_URL = import.meta.env.VITE_API_URL;
         const res = await axios.get(`${API_URL}/api/items?type=found&limit=4`);
         if (isMounted) {
           setItems(res.data.items || []);

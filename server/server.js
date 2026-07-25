@@ -8,8 +8,12 @@ const dns = require('dns');
 const authRoutes = require('./routes/authRoutes');
 const itemRoutes = require('./routes/itemRoutes');
 
-// Use Google DNS to resolve MongoDB Atlas SRV records
-dns.setServers(['8.8.8.8', '8.8.4.4']);
+// Use Google DNS to resolve MongoDB Atlas SRV records safely
+try {
+  dns.setServers(['8.8.8.8', '8.8.4.4']);
+} catch (e) {
+  console.log('Could not set custom DNS servers:', e.message);
+}
 
 dotenv.config();
 
@@ -25,6 +29,12 @@ const apiLimiter = rateLimit({
 
 app.use(cors());
 app.use(express.json());
+
+// Root Health Check endpoint for Render / monitoring
+app.get('/', (req, res) => {
+  res.json({ status: 'ok', message: 'FindIt Backend API is running' });
+});
+
 app.use('/api/', apiLimiter);
 
 app.use('/api/auth', authRoutes);

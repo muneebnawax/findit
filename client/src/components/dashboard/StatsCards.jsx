@@ -1,12 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Search, FileBox, Handshake } from 'lucide-react';
+import { API_URL } from '../../config';
 
 const StatsCards = () => {
   const [statsData, setStatsData] = useState({ lost: 0, found: 0, resolved: 0 });
   const [loading, setLoading] = useState(true);
-
-  const API_URL = import.meta.env.VITE_API_URL;
 
   useEffect(() => {
     const fetchStats = async () => {
@@ -20,7 +19,7 @@ const StatsCards = () => {
       }
     };
     fetchStats();
-  }, [API_URL]);
+  }, []);
 
   const stats = [
     {

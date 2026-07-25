@@ -6,13 +6,13 @@ import PersonalInfoCard from '../components/dashboard/profile/PersonalInfoCard';
 import SecurityCard from '../components/dashboard/profile/SecurityCard';
 import TrustVerifiedCard from '../components/dashboard/profile/TrustVerifiedCard';
 import AccountDeletionCard from '../components/dashboard/profile/AccountDeletionCard';
+import { API_URL } from '../config';
 
 const Profile = () => {
   const [profileData, setProfileData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState('');
 
-  const API_URL = import.meta.env.VITE_API_URL;
   const token = localStorage.getItem('token');
 
   useEffect(() => {
@@ -29,7 +29,7 @@ const Profile = () => {
       }
     };
     fetchProfile();
-  }, [API_URL, token]);
+  }, [token]);
 
   const handleProfileChange = (field, value) => {
     setProfileData(prev => ({

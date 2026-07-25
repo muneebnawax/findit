@@ -9,6 +9,7 @@ import FeedItem from '../components/browse/FeedItem';
 import avatar1 from '../assets/avatar_1.png';
 import avatar2 from '../assets/avatar_2.png';
 import avatar3 from '../assets/avatar_3.png';
+import { API_URL } from '../config';
 
 const Browse = () => {
   const [items, setItems] = useState([]);
@@ -30,7 +31,6 @@ const Browse = () => {
     endDate: '',
   });
 
-  const API_URL = import.meta.env.VITE_API_URL;
   const avatars = useMemo(() => [avatar1, avatar2, avatar3], []);
 
   // Reset page when query changes

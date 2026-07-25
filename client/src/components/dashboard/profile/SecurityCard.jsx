@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Lock, Key, ChevronRight, X, MessageCircle } from 'lucide-react';
 import axios from 'axios';
+import { API_URL } from '../../../config';
 
 const SecurityCard = ({ profileData, onChange }) => {
   const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
@@ -10,7 +11,6 @@ const SecurityCard = ({ profileData, onChange }) => {
   const handlePasswordSubmit = async (e) => {
     e.preventDefault();
     try {
-      const API_URL = import.meta.env.VITE_API_URL;
       const token = localStorage.getItem('token');
       await axios.put(`${API_URL}/api/auth/password`, { currentPassword, newPassword }, {
         headers: { Authorization: `Bearer ${token}` }

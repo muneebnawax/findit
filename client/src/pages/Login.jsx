@@ -5,6 +5,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import axios from 'axios';
 import { Lock, Mail, KeyRound, AlertCircle } from 'lucide-react';
+import { API_URL } from '../config';
 
 const schema = yup.object().shape({
   email: yup.string().email('Invalid email address').required('Email is required'),
@@ -14,8 +15,6 @@ const schema = yup.object().shape({
 const Login = () => {
   const [serverError, setServerError] = React.useState('');
   const navigate = useNavigate();
-
-  const API_URL = import.meta.env.VITE_API_URL;
 
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
     resolver: yupResolver(schema),

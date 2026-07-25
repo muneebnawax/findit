@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Trash2, Edit2, CheckCircle, X, Image as ImageIcon } from 'lucide-react';
+import { API_URL } from '../../config';
 
 const getStatusBadge = (item) => {
   if (item.status === 'resolved') {
@@ -16,8 +17,6 @@ const RecentActivity = () => {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [editingItem, setEditingItem] = useState(null);
-
-  const API_URL = import.meta.env.VITE_API_URL;
   
   const fetchMyItems = async () => {
     try {

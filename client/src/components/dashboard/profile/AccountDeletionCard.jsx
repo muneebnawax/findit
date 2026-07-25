@@ -1,6 +1,7 @@
 import React from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import { API_URL } from '../../../config';
 
 const AccountDeletionCard = () => {
   const navigate = useNavigate();
@@ -12,7 +13,6 @@ const AccountDeletionCard = () => {
 
     if (isConfirmed) {
       try {
-        const API_URL = import.meta.env.VITE_API_URL;
         const token = localStorage.getItem('token');
         
         await axios.delete(`${API_URL}/api/auth/profile`, {

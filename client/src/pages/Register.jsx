@@ -5,6 +5,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import axios from 'axios';
 import { User, Mail, KeyRound, AlertCircle, Phone, Building2 } from 'lucide-react';
+import { API_URL } from '../config';
 
 const schema = yup.object().shape({
   fullName: yup.string().required('Full name is required'),
@@ -25,8 +26,6 @@ const Register = () => {
     resolver: yupResolver(schema),
   });
 
-  const API_URL = import.meta.env.VITE_API_URL;
-
   const onSubmit = async (data) => {
     try {
       setServerError('');
@@ -41,7 +40,7 @@ const Register = () => {
       localStorage.setItem('user', JSON.stringify(response.data));
       navigate('/dashboard');
     } catch (error) {
-      setServerError(error.response?.data?.message || 'Something went wrong');
+      setServerError(error.response?.data?.message || error.message || 'Something went wrong');
     }
   };
 
